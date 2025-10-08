@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Kelas Intensif Tingkatan 6</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <style>
+        body { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        .dropdown { position: relative; }
+        .dropdown-content { display: none; position: absolute; background-color: white; min-width: 100%; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2); z-index: 50; border-radius: 8px; border: 1px solid #e5e7eb; max-height: 200px; overflow-y: auto; }
+        .dropdown-content.show { display: block; }
+        .dropdown-item { color: #374151; padding: 12px 16px; text-decoration: none; display: block; cursor: pointer; transition: background-color 0.2s; }
+        .dropdown-item:hover { background-color: #f3f4f6; }
+        .selected-day, .selected-semester { background-color: #3b82f6 !important; color: white !important; }
+        .status-badge { display: inline-flex; align-items: center; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; }
+        .status-complete { background-color: #dcfce7; color: #166534; }
+        .status-pending { background-color: #fef3c7; color: #92400e; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-100 via-white to-indigo-100 min-h-full">
+    <div class="container mx-auto px-6 py-8">
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">Laporan Kelas Intensif Tingkatan 6</h1>
+            <div class="flex justify-center mt-6">
+                <div class="bg-white rounded-lg shadow-lg p-2 flex space-x-2">
+                    <button onclick="showTeacherForm()" id="teacherTab" class="px-6 py-2 rounded-lg font-medium transition-colors bg-blue-600 text-white">Borang Guru</button>
+                    <button onclick="showAdminPanel()" id="adminTab" class="px-6 py-2 rounded-lg font-medium transition-colors text-gray-600 hover:text-blue-600">Panel Admin</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Teacher Form Content -->
+        <div id="teacherContent" class="tab-content active">
+            <div class="bg-white rounded-lg shadow-lg p-8 mb-8 relative z-20">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="space-y-3"><h3 class="text-lg font-semibold text-gray-700">Tarikh</h3><div class="relative"><input id="date-picker" class="w-full bg-blue-50 hover:bg-blue-100 border-2 border-blue-200 rounded-lg pl-10 pr-4 py-3 text-blue-700 font-medium cursor-pointer" placeholder="Pilih Tarikh"><div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none"><svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg></div></div></div>
+                    <div class="space-y-3"><h3 class="text-lg font-semibold text-gray-700">Nama Guru</h3><div class="dropdown"><button onclick="toggleDropdown('teacherDropdown')" class="w-full bg-blue-50 hover:bg-blue-100 border-2 border-blue-200 rounded-lg px-4 py-3 flex items-center justify-between"><span id="selectedTeacher" class="text-blue-700 font-medium">Pilih Guru</span><svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button>
+                        <div id="teacherDropdown" class="dropdown-content">
+                            <div class="dropdown-item" onclick="selectTeacher('Adam Ali')">Adam Ali</div>
+                            <div class="dropdown-item" onclick="selectTeacher('Elvis Chee Hock Soon')">Elvis Chee Hock Soon</div>
+                            <div class="dropdown-item" onclick="selectTeacher('Hasmul Wahini')">Hasmul Wahini</div>
+                            <div class="dropdown-item" onclick="selectTeacher('Jamaliah Sarbini')">Jamaliah Sarbini</div>
+                            <div class="dropdown-item" onclick="selectTeacher('Jantai Kebing')">Jantai Kebing</div>
+                            <div class="dropdown-item" onclick="selectTeacher('Jerow Birong')">Jerow Birong</div>
+                            <div class="dropdown-item" onclick="selectTeacher('Mohd Khazmirin')">Mohd Khazmirin</div>
+                            <div class="dropdown-item" onclick="selectTeacher('Mr X')">Mr X</div>
+                            <div class="dropdown-item" onclick="selectTeacher('Mr Y')">Mr Y</div>
+                            <div class="dropdown-item" onclick="selectTeacher('Nasaruddin Rahman')">Nasaruddin Rahman</div>
+                            <div class="dropdown-item" onclick="selectTeacher('Nur Hafiza')">Nur Hafiza</div>
+                            <div class="dropdown-item" onclick="selectTeacher('Pauline Feona')">Pauline Feona</div>
+                            <div class="dropdown-item" onclick="selectTeacher('Sharifah Rafidahwati')">Sharifah Rafidahwati</div>
+                            <div class="dropdown-item" onclick="selectTeacher('Su Ling Tie')">Su Ling Tie</div>
+                            <div class="dropdown-item" onclick="selectTeacher('Terot ak Nyandang')">Terot ak Nyandang</div>
+                        </div>
+                    </div></div>
+                    <div class="space-y-3"><h3 class="text-lg font-semibold text-gray-700">Subjek</h3><div class="dropdown"><button onclick="toggleDropdown('subjectDropdown')" class="w-full bg-blue-50 hover:bg-blue-100 border-2 border-blue-200 rounded-lg px-4 py-3 flex items-center justify-between"><span id="selectedSubject" class="text-blue-700 font-medium">Pilih Subjek</span><svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button><div id="subjectDropdown" class="dropdown-content"><div class="dropdown-item" onclick="selectSubject('Bahasa Melayu')">Bahasa Melayu</div><div class="dropdown-item" onclick="selectSubject('Pengajian Am')">Pengajian Am</div><div class="dropdown-item" onclick="selectSubject('Sejarah')">Sejarah</div><div class="dropdown-item" onclick="selectSubject('Pengajian Perniagaan')">Pengajian Perniagaan</div><div class="dropdown-item" onclick="selectSubject('Kesusasteraan Melayu Komunikatif')">Kesusasteraan Melayu Komunikatif</div><div class="dropdown-item" onclick="selectSubject('MUET')">MUET</div></div></div></div>
+                    <div class="space-y-3"><h3 class="text-lg font-semibold text-gray-700">Hari</h3><div class="flex flex-wrap gap-2"><button onclick="selectDay(this)" class="px-4 py-2 bg-gray-100 hover:bg-blue-100 border border-gray-300 rounded-lg">Isnin</button><button onclick="selectDay(this)" class="px-4 py-2 bg-gray-100 hover:bg-blue-100 border border-gray-300 rounded-lg">Selasa</button><button onclick="selectDay(this)" class="px-4 py-2 bg-gray-100 hover:bg-blue-100 border border-gray-300 rounded-lg">Rabu</button><button onclick="selectDay(this)" class="px-4 py-2 bg-gray-100 hover:bg-blue-100 border border-gray-300 rounded-lg">Khamis</button><button onclick="selectDay(this)" class="px-4 py-2 bg-gray-100 hover:bg-blue-100 border border-gray-300 rounded-lg">Jumaat</button></div></div>
+                    <div class="space-y-3"><h3 class="text-lg font-semibold text-gray-700">Tingkatan</h3><div class="dropdown"><button onclick="toggleDropdown('classDropdown')" class="w-full bg-blue-50 hover:bg-blue-100 border-2 border-blue-200 rounded-lg px-4 py-3 flex items-center justify-between"><span id="selectedClass" class="text-blue-700 font-medium">Pilih Tingkatan</span><svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button><div id="classDropdown" class="dropdown-content"><div class="dropdown-item" onclick="selectClass('6 Rowling')">6 Rowling</div><div class="dropdown-item" onclick="selectClass('6 Harland')">6 Harland</div><div class="dropdown-item" onclick="selectClass('6 Tolkien')">6 Tolkien</div><div class="dropdown-item" onclick="selectClass('6 Shakespeare')">6 Shakespeare</div><div class="dropdown-item" onclick="selectClass('6 Hemingway')">6 Hemingway</div><div class="dropdown-item" onclick="selectClass('6 Carnegie')">6 Carnegie</div></div></div></div>
+                    <div class="space-y-3"><h3 class="text-lg font-semibold text-gray-700">Semester</h3><div class="flex flex-wrap gap-2"><button onclick="selectSemester(this)" class="px-4 py-2 bg-gray-100 hover:bg-blue-100 border border-gray-300 rounded-lg">1</button><button onclick="selectSemester(this)" class="px-4 py-2 bg-gray-100 hover:bg-blue-100 border border-gray-300 rounded-lg">2</button><button onclick="selectSemester(this)" class="px-4 py-2 bg-gray-100 hover:bg-blue-100 border border-gray-300 rounded-lg">3</button><button onclick="selectSemester(this)" class="px-4 py-2 bg-gray-100 hover:bg-blue-100 border border-gray-300 rounded-lg">U1</button><button onclick="selectSemester(this)" class="px-4 py-2 bg-gray-100 hover:bg-blue-100 border border-gray-300 rounded-lg">U2</button></div></div>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow-lg p-8 relative z-10">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Borang Laporan</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div><h3 class="text-lg font-semibold text-gray-700 border-b-2 border-blue-200 pb-2">Gerak Kerja Dilaksanakan</h3><textarea id="activities-textarea" class="w-full h-40 p-4 border-2 border-gray-200 rounded-lg" placeholder="Sila masukkan gerak kerja yang telah dilaksanakan..."></textarea></div>
+                    <div><h3 class="text-lg font-semibold text-gray-700 border-b-2 border-blue-200 pb-2">Refleksi (Impak & Keberkesanan)</h3><textarea id="reflection-textarea" class="w-full h-40 p-4 border-2 border-gray-200 rounded-lg" placeholder="Sila masukkan refleksi..."></textarea></div>
+                    <div><h3 class="text-lg font-semibold text-gray-700 border-b-2 border-blue-200 pb-2">Catatan Pemantauan Guru</h3><textarea id="monitoring-textarea" class="w-full h-40 p-4 border-2 border-gray-200 rounded-lg" placeholder="Sila masukkan catatan pemantauan..."></textarea></div>
+                    <div><h3 class="text-lg font-semibold text-gray-700 border-b-2 border-blue-200 pb-2">Jumlah Kehadiran Pelajar</h3><div class="flex items-center justify-center space-x-4 mt-8"><input id="present-input" type="number" class="w-20 h-12 text-center text-xl font-semibold border-2 border-gray-200 rounded-lg" placeholder="0" min="0"><span class="text-2xl font-bold text-gray-600">/</span><input id="total-input" type="number" class="w-20 h-12 text-center text-xl font-semibold border-2 border-gray-200 rounded-lg" placeholder="0" min="0"></div><p class="text-sm text-gray-500 text-center mt-2">Hadir / Jumlah Pelajar</p></div>
+                </div>
+                <div class="mt-8 text-center"><button onclick="submitReport()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3 rounded-lg">Hantar Laporan</button></div>
+            </div>
+        </div>
+
+        <!-- Admin Panel Content -->
+        <div id="adminContent" class="tab-content">
+            <!-- Admin Dashboard -->
+            <div class="space-y-8">
+                <!-- Stat Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-lg flex items-center space-x-4">
+                        <div class="bg-blue-500 p-3 rounded-full"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg></div>
+                        <div>
+                            <p class="text-sm text-gray-500">Jumlah Laporan</p>
+                            <p id="totalReports" class="text-2xl font-bold text-gray-800">0</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg flex items-center space-x-4">
+                        <div class="bg-green-500 p-3 rounded-full"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg></div>
+                        <div>
+                            <p class="text-sm text-gray-500">Guru Paling Aktif</p>
+                            <p id="topTeacher" class="text-2xl font-bold text-gray-800">-</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg flex items-center space-x-4">
+                        <div class="bg-yellow-500 p-3 rounded-full"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg></div>
+                        <div>
+                            <p class="text-sm text-gray-500">Purata Kehadiran</p>
+                            <p id="avgAttendance" class="text-2xl font-bold text-gray-800">0%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frequency Chart -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Kekerapan Kelas Intensif Mengikut Guru</h3>
+                    <canvas id="teacherFrequencyChart"></canvas>
+                </div>
+
+                <!-- Reports Table -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="px-6 py-4 border-b"><h2 class="text-xl font-semibold text-gray-800">Senarai Laporan Terperinci</h2></div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Guru</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Subjek</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tingkatan</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Tarikh</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Kehadiran</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportsTableBody" class="bg-white divide-y divide-gray-200">
+                                <!-- Data akan dimuatkan di sini -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notificationToast" class="fixed bottom-5 right-5 text-white px-6 py-3 rounded-lg shadow-lg opacity-0 transform translate-y-10 transition-all duration-300 z-50">
+        <!-- Mesej akan ditetapkan oleh JS -->
+    </div>
+
+    <script>
+        const appsScriptUrl = 'https://script.google.com/macros/s/AKfycbycZjU3hZJvMzlN29_u6tzkbdgqlwoSmBkOvxiedORp-w7HQgGPGF0LqimYPZlqzZ-iBQ/exec';
+        let frequencyChart = null;
+
+        flatpickr("#date-picker", { dateFormat: "d/m/Y" });
+
+        function showNotification(message, type = 'success') {
+            const toast = document.getElementById('notificationToast');
+            toast.textContent = message;
+
+            toast.classList.remove('bg-green-500', 'bg-red-500');
+            if (type === 'success') {
+                toast.classList.add('bg-green-500');
+            } else {
+                toast.classList.add('bg-red-500');
+            }
+            
+            toast.classList.remove('opacity-0', 'translate-y-10');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-10');
+            }, 3000);
+        }
+
+        function showTeacherForm() {
+            document.getElementById('teacherContent').classList.add('active');
+            document.getElementById('adminContent').classList.remove('active');
+            document.getElementById('teacherTab').classList.add('bg-blue-600', 'text-white');
+            document.getElementById('adminTab').classList.remove('bg-blue-600', 'text-white');
+            document.getElementById('adminTab').classList.add('text-gray-600', 'hover:text-blue-600');
+        }
+
+        function showAdminPanel() {
+            const password = prompt("Sila masukkan kata laluan admin:", "");
+            if (password === "admin1234") {
+                document.getElementById('adminContent').classList.add('active');
+                document.getElementById('teacherContent').classList.remove('active');
+                document.getElementById('adminTab').classList.add('bg-blue-600', 'text-white');
+                document.getElementById('teacherTab').classList.remove('bg-blue-600', 'text-white');
+                document.getElementById('teacherTab').classList.add('text-gray-600');
+                loadReports();
+            } else if(password !== null) {
+                showNotification("Kata laluan salah. Sila cuba lagi.", "error");
+            }
+        }
+        
+        function processReportData(reports) {
+            const teacherCounts = {};
+            let totalPresent = 0;
+            let totalStudents = 0;
+
+            reports.forEach(report => {
+                teacherCounts[report.teacher] = (teacherCounts[report.teacher] || 0) + 1;
+                
+                const attendance = String(report.attendance).split('/');
+                if (attendance.length === 2) {
+                    totalPresent += parseInt(attendance[0], 10) || 0;
+                    totalStudents += parseInt(attendance[1], 10) || 0;
+                }
+            });
+
+            const sortedTeachers = Object.entries(teacherCounts).sort(([,a],[,b]) => b-a);
+            const topTeacher = sortedTeachers.length > 0 ? sortedTeachers[0][0] : '-';
+            
+            const avgAttendance = totalStudents > 0 ? ((totalPresent / totalStudents) * 100).toFixed(1) : 0;
+
+            document.getElementById('totalReports').textContent = reports.length;
+            document.getElementById('topTeacher').textContent = topTeacher;
+            document.getElementById('avgAttendance').textContent = `${avgAttendance}%`;
+            
+            createFrequencyChart(teacherCounts);
+        }
+
+        function createFrequencyChart(data) {
+            const ctx = document.getElementById('teacherFrequencyChart').getContext('2d');
+            const labels = Object.keys(data);
+            const values = Object.values(data);
+
+            if(frequencyChart) {
+                frequencyChart.destroy();
+            }
+
+            frequencyChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Jumlah Kelas Dilaporkan',
+                        data: values,
+                        backgroundColor: 'rgba(59, 130, 246, 0.7)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    },
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: false,
+                        }
+                    }
+                }
+            });
+        }
+
+
+        async function loadReports() {
+            const tableBody = document.getElementById('reportsTableBody');
+            tableBody.innerHTML = '<tr><td colspan="6" class="text-center p-6 text-gray-500">Memuatkan laporan...</td></tr>';
+
+            try {
+                const response = await fetch(appsScriptUrl);
+                if (!response.ok) { throw new Error(`Ralat Rangkaian: ${response.statusText}`); }
+                const reports = await response.json();
+                
+                tableBody.innerHTML = ''; 
+
+                if (reports.length === 0 || reports.status === 'error') {
+                    tableBody.innerHTML = `<tr><td colspan="6" class="text-center p-6 text-gray-500">${reports.message || 'Tiada laporan ditemui.'}</td></tr>`;
+                    return;
+                }
+                
+                processReportData(reports);
+
+                reports.reverse().forEach(report => {
+                    const statusClass = report.status === 'Selesai' ? 'status-complete' : 'status-pending';
+                    const row = `
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${report.teacher}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${report.subject}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${report.class}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${report.date}</td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">${report.attendance}</td>
+                            <td class="px-6 py-4 whitespace-nowrap"><span class="status-badge ${statusClass}">${report.status}</span></td>
+                        </tr>
+                    `;
+                    tableBody.innerHTML += row;
+                });
+
+            } catch (error) {
+                console.error('Gagal memuatkan laporan:', error);
+                tableBody.innerHTML = '<tr><td colspan="6" class="text-center p-6 text-red-500">Gagal memuatkan laporan. Pastikan kebenaran akses Web App adalah "Anyone".</td></tr>';
+            }
+        }
+
+        function toggleDropdown(dropdownId) {
+            const allDropdowns = document.querySelectorAll('.dropdown-content');
+            allDropdowns.forEach(d => { if (d.id !== dropdownId) d.classList.remove('show'); });
+            document.getElementById(dropdownId).classList.toggle('show');
+        }
+
+        function selectTeacher(name) { document.getElementById('selectedTeacher').textContent = name; toggleDropdown('teacherDropdown'); }
+        function selectSubject(name) { document.getElementById('selectedSubject').textContent = name; toggleDropdown('subjectDropdown'); }
+        function selectClass(name) { document.getElementById('selectedClass').textContent = name; toggleDropdown('classDropdown'); }
+        function selectDay(button) { const btns = button.parentElement.querySelectorAll('button'); btns.forEach(b => b.classList.remove('selected-day')); button.classList.add('selected-day'); }
+        function selectSemester(button) { const btns = button.parentElement.querySelectorAll('button'); btns.forEach(b => b.classList.remove('selected-semester')); button.classList.add('selected-semester'); }
+
+        async function submitReport() {
+            const date = document.getElementById('date-picker').value;
+            const teacher = document.getElementById('selectedTeacher').textContent;
+            const subject = document.getElementById('selectedSubject').textContent;
+            const className = document.getElementById('selectedClass').textContent;
+            const day = document.querySelector('.selected-day')?.textContent || '';
+            const semester = document.querySelector('.selected-semester')?.textContent || '';
+            const activities = document.getElementById('activities-textarea').value;
+            const reflection = document.getElementById('reflection-textarea').value;
+            const monitoring = document.getElementById('monitoring-textarea').value;
+            const present = document.getElementById('present-input').value;
+            const total = document.getElementById('total-input').value;
+
+            if (teacher === 'Pilih Guru' || !date || subject === 'Pilih Subjek' || className === 'Pilih Tingkatan' || !day || !semester || !activities || !reflection || !monitoring || !present || !total) {
+                showNotification('Sila lengkapkan semua maklumat yang diperlukan!', 'error');
+                return;
+            }
+
+            const formData = { date, teacher, subject, class: className, day, semester, activities, reflection, monitoring, attendance: `${present}/${total}` };
+            const submitButton = document.querySelector('button[onclick="submitReport()"]');
+            const originalText = submitButton.textContent;
+
+            try {
+                submitButton.textContent = 'Menghantar...';
+                submitButton.disabled = true;
+                
+                const response = await fetch(appsScriptUrl, { 
+                    method: 'POST', 
+                    body: JSON.stringify(formData),
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    showNotification('Laporan berjaya dihantar!', 'success');
+                    resetForm();
+                } else {
+                    throw new Error(result.message || 'Ralat tidak diketahui.');
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                showNotification('Ralat semasa menghantar laporan: ' + error.message, 'error');
+            } finally {
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+            }
+        }
+
+        function resetForm() {
+            flatpickr("#date-picker").clear();
+            document.getElementById('selectedTeacher').textContent = 'Pilih Guru';
+            document.getElementById('selectedSubject').textContent = 'Pilih Subjek';
+            document.getElementById('selectedClass').textContent = 'Pilih Tingkatan';
+            document.querySelectorAll('.selected-day, .selected-semester').forEach(b => b.classList.remove('selected-day', 'selected-semester'));
+            document.getElementById('activities-textarea').value = '';
+            document.getElementById('reflection-textarea').value = '';
+            document.getElementById('monitoring-textarea').value = '';
+            document.getElementById('present-input').value = '';
+            document.getElementById('total-input').value = '';
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.matches('.dropdown button') && !event.target.closest('.dropdown button')) {
+                document.querySelectorAll('.dropdown-content').forEach(d => d.classList.remove('show'));
+            }
+        }
+    </script>
+</body>
+</html>
